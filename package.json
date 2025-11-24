@@ -1,0 +1,25 @@
+{
+  "name": "distributed-banking-system",
+  "version": "1.0.0",
+  "description": "A distributed online banking system for a lab case study.",
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install",
+    "start:replica1": "node backend/replicas/replica.js 1 50051",
+    "start:replica2": "node backend/replicas/replica.js 2 50052",
+    "start:replica3": "node backend/replicas/replica.js 3 50053",
+    "start:lb": "node backend/load-balancer/index.js",
+    "start:backend": "concurrently \"npm:start:replica1\" \"npm:start:replica2\" \"npm:start:replica3\" \"npm:start:lb\"",
+    "start:frontend": "cd frontend && npm start",
+    "start": "concurrently \"npm:start:backend\" \"npm:start:frontend\""
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.7.3",
+    "@grpc/proto-loader": "^0.7.3",
+    "body-parser": "^1.20.1",
+    "concurrently": "^7.6.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "bcrypt": "^5.1.0",
+    "jsonwebtoken": "^9.0.0"
+  }
+}

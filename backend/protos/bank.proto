@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package bank;
+
+// The main banking service for client operations
+service Banking {
+  rpc GetBalance(AccountRequest) returns (BalanceResponse);
+  rpc Deposit(TransactionRequest) returns (TransactionResponse);
+  rpc Withdraw(TransactionRequest) returns (TransactionResponse);
+}
+
+// Internal service for replica communication
+service Internal {
+  rpc ReplicateWrite(ReplicationRequest) returns (ReplicationResponse);
+  rpc StartElection(ElectionMessage) returns (ElectionAck);
+  rpc AnnounceVictory(VictoryMessage) returns (VictoryAck);
+  rpc Heartbeat(HeartbeatMessage) returns (HeartbeatResponse);
+}
+
+// Messages for client operations
+message AccountRequest {
+  string accountId = 1;
+}
+
+message BalanceResponse {
+  double balance = 1;
+  string message = 2;
+  string handledBy = 3;
+}
+
+message TransactionRequest {
+  string accountId = 1;
+  double amount = 2;
+}
+
+message TransactionResponse {
+  bool success = 1;
+  double newBalance = 2;
+  string message = 3;
+  string handledBy = 4;
+}
+
+// Messages for internal replica communication
+message ReplicationRequest {
+  string accountId = 1;
+  double newBalance = 2;
+  int64 lamportTimestamp = 3;
+  string transactionLog = 4;
+}
+
+message ReplicationResponse {
+  bool success = 1;
+}
+
+message ElectionMessage {
+  int32 candidateId = 1;
+}
+
+message ElectionAck {
+  bool accepted = 1;
+}
+
+message VictoryMessage {
+  int32 coordinatorId = 1;
+}
+
+message VictoryAck {
+  bool received = 1;
+}
+
+message HeartbeatMessage {
+  int32 replicaId = 1;
+}
+
+message HeartbeatResponse {
+  bool alive = 1;
+}

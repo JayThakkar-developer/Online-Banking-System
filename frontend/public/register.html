@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Create Account — Distributed Banking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root{--bg:#f4f7fb;--card:#ffffff;--accent:#7c3aed;--accent-2:#6dd3ff;--muted:#6b7280}
+      html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#fdfcff 0%,var(--bg) 100%)}
+      .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+      .card{width:100%;max-width:520px;background:var(--card);border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,0.08);padding:28px}
+      .brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+      .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+      h1{margin:0;font-size:20px}
+      p.lead{margin:6px 0 18px;color:var(--muted);font-size:13px}
+      form{display:grid;gap:12px}
+      .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .input{display:flex;flex-direction:column}
+      input[type="text"],input[type="password"]{padding:12px 14px;border-radius:8px;border:1px solid #e6eef6;background:#fbfeff;font-size:14px}
+      button.btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:none;padding:12px;border-radius:9px;font-weight:600;cursor:pointer}
+      .muted{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+      .links{display:flex;justify-content:space-between;margin-top:8px;font-size:13px}
+      a.link{color:var(--accent);text-decoration:none;font-weight:600}
+      .msg{margin-top:10px;padding:10px;border-radius:8px;font-size:13px}
+      .msg.error{background:#fff1f0;color:#b91c1c}
+      .msg.success{background:#ecfdf5;color:#065f46}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <div class="brand">
+          <div class="logo">DB</div>
+          <div>
+            <h1>Create your account</h1>
+            <p class="lead">Quickly create an account to start using the distributed banking demo</p>
+          </div>
+        </div>
+
+        <form id="registerForm" autocomplete="on">
+          <div class="cols">
+            <div class="input">
+              <label for="username" style="font-size:13px;color:var(--muted)">Username</label>
+              <input id="username" name="username" type="text" required placeholder="choose a username" />
+            </div>
+            <div class="input">
+              <label for="name" style="font-size:13px;color:var(--muted)">Full name (optional)</label>
+              <input id="name" name="name" type="text" placeholder="Your name" />
+            </div>
+          </div>
+
+          <div class="input">
+            <label for="password" style="font-size:13px;color:var(--muted)">Password</label>
+            <input id="password" name="password" type="password" required placeholder="Create a strong password" />
+          </div>
+
+          <button class="btn" type="submit">Create account</button>
+        </form>
+
+        <div id="result" aria-live="polite"></div>
+
+        <div class="links">
+          <a class="link" href="/login.html">Already have an account?</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById('registerForm');
+      const result = document.getElementById('result');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        result.innerHTML = '';
+        const data = Object.fromEntries(new FormData(form).entries());
+        try {
+          const res = await fetch('/api/register', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.message || 'Registration failed');
+          result.innerHTML = '<div class="msg success">' + (json.message || 'Registered') + '</div>';
+          setTimeout(() => { window.location.href = '/login.html'; }, 900);
+        } catch (err) {
+          result.innerHTML = `<div class="msg error">${err.message}</div>`;
+        }
+      });
+    </script>
+  </body>
+</html>

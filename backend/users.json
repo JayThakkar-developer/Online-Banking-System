@@ -1,0 +1,26 @@
+{
+  "JayThakkar": {
+    "id": 1,
+    "username": "JayThakkar",
+    "name": "Jay Thakkar",
+    "password": "$2b$10$0S8Jw2zUQy3kvnDLPfwW9.W7mU63TWlcYuy5DAs8fcXyRF5jSrinK"
+  },
+  "SS": {
+    "id": 2,
+    "username": "SS",
+    "name": "Shaurya Singh",
+    "password": "$2b$10$lfaY3GS0852OY2L0.28v0.iqWSJ/AAWqpKil7MX0vu/vXuHo.mzPi"
+  },
+  "Jay Thakkar": {
+    "id": 3,
+    "username": "Jay Thakkar",
+    "name": "Jay Thakkar",
+    "password": "$2b$10$9MLYFytO90G8l.u.Cck6pOquJb9YlmBFoWt3pTJiBUDRNXBwbyjTi"
+  },
+  "Marvin": {
+    "id": 4,
+    "username": "Marvin ",
+    "name": "Marvin Sukumar",
+    "password": "$2b$10$7Z09UgUkLQqUOhjfYpY7X.MjzTjiIHyVM92.0VL.AEeBWyYdH4SSS"
+  }
+}

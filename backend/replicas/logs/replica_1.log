@@ -1,0 +1,15 @@
+[Replica 1 | Clock: 0 | Coord: null] 2025-11-24T05:00:31.588Z: Server running at http://0.0.0.0:50051
+[Replica 1 | Clock: 0 | Coord: null] 2025-11-24T05:00:33.605Z: Starting an election...
+[Replica 1 | Clock: 0 | Coord: null] 2025-11-24T05:00:33.673Z: A higher ID peer responded. Backing down.
+[Replica 1 | Clock: 0 | Coord: null] 2025-11-24T05:00:33.708Z: Received victory message. New coordinator is 3
+[Replica 1 | Clock: 0 | Coord: 3] 2025-11-24T05:00:33.709Z: Received victory message. New coordinator is 3
+[Replica 1 | Clock: 0 | Coord: 3] 2025-11-24T05:00:33.710Z: Received victory message. New coordinator is 3
+[Replica 1 | Clock: 0 | Coord: 3] 2025-11-24T05:00:37.524Z: Balance inquiry for user123
+[Replica 1 | Clock: 0 | Coord: 3] 2025-11-24T05:03:11.378Z: Balance inquiry for user123
+[Replica 1 | Clock: 3 | Coord: 3] 2025-11-24T05:03:19.222Z: Replicated write: DEPOSIT 10000 to user123 -> New Balance: 339308
+[Replica 1 | Clock: 5 | Coord: 3] 2025-11-24T05:03:19.818Z: Replicated write: WITHDRAW 10000 from user123 -> New Balance: 329308
+[Replica 1 | Clock: 7 | Coord: 3] 2025-11-24T05:03:26.374Z: Replicated write: DEPOSIT 10000 to user123 -> New Balance: 339308
+[Replica 1 | Clock: 9 | Coord: 3] 2025-11-24T05:03:28.001Z: Replicated write: WITHDRAW 10000 from user123 -> New Balance: 329308
+[Replica 1 | Clock: 11 | Coord: 3] 2025-11-24T05:03:30.740Z: Replicated write: DEPOSIT 10000 to user123 -> New Balance: 339308
+[Replica 1 | Clock: 13 | Coord: 3] 2025-11-24T05:03:31.747Z: Replicated write: WITHDRAW 10000 from user123 -> New Balance: 329308
+[Replica 1 | Clock: 13 | Coord: 3] 2025-11-24T05:03:32.033Z: Balance inquiry for user123

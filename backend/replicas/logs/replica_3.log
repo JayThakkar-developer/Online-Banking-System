@@ -1,0 +1,29 @@
+[Replica 3 | Clock: 0 | Coord: null] 2025-11-24T05:00:31.587Z: Server running at http://0.0.0.0:50053
+[Replica 3 | Clock: 0 | Coord: null] 2025-11-24T05:00:33.630Z: Starting an election...
+[Replica 3 | Clock: 0 | Coord: null] 2025-11-24T05:00:33.638Z: I won the election. Announcing victory.
+[Replica 3 | Clock: 0 | Coord: 3] 2025-11-24T05:00:33.664Z: Received election message from 1
+[Replica 3 | Clock: 0 | Coord: 3] 2025-11-24T05:00:33.666Z: Starting an election...
+[Replica 3 | Clock: 0 | Coord: 3] 2025-11-24T05:00:33.666Z: I won the election. Announcing victory.
+[Replica 3 | Clock: 0 | Coord: 3] 2025-11-24T05:00:33.696Z: Received election message from 2
+[Replica 3 | Clock: 0 | Coord: 3] 2025-11-24T05:00:33.697Z: Starting an election...
+[Replica 3 | Clock: 0 | Coord: 3] 2025-11-24T05:00:33.697Z: I won the election. Announcing victory.
+[Replica 3 | Clock: 0 | Coord: 3] 2025-11-24T05:03:11.191Z: Balance inquiry for user123
+[Replica 3 | Clock: 1 | Coord: 3] 2025-11-24T05:03:19.034Z: DEPOSIT 10000 to user123 -> New Balance: 339308
+[Replica 3 | Clock: 2 | Coord: 3] 2025-11-24T05:03:19.203Z: Successfully replicated to peer 2
+[Replica 3 | Clock: 2 | Coord: 3] 2025-11-24T05:03:19.268Z: Successfully replicated to peer 1
+[Replica 3 | Clock: 3 | Coord: 3] 2025-11-24T05:03:19.796Z: WITHDRAW 10000 from user123 -> New Balance: 329308
+[Replica 3 | Clock: 4 | Coord: 3] 2025-11-24T05:03:19.829Z: Successfully replicated to peer 1
+[Replica 3 | Clock: 4 | Coord: 3] 2025-11-24T05:03:19.836Z: Successfully replicated to peer 2
+[Replica 3 | Clock: 5 | Coord: 3] 2025-11-24T05:03:26.329Z: DEPOSIT 10000 to user123 -> New Balance: 339308
+[Replica 3 | Clock: 6 | Coord: 3] 2025-11-24T05:03:26.378Z: Successfully replicated to peer 1
+[Replica 3 | Clock: 6 | Coord: 3] 2025-11-24T05:03:26.389Z: Successfully replicated to peer 2
+[Replica 3 | Clock: 7 | Coord: 3] 2025-11-24T05:03:27.961Z: WITHDRAW 10000 from user123 -> New Balance: 329308
+[Replica 3 | Clock: 8 | Coord: 3] 2025-11-24T05:03:28.006Z: Successfully replicated to peer 2
+[Replica 3 | Clock: 8 | Coord: 3] 2025-11-24T05:03:28.014Z: Successfully replicated to peer 1
+[Replica 3 | Clock: 8 | Coord: 3] 2025-11-24T05:03:29.354Z: Balance inquiry for user123
+[Replica 3 | Clock: 9 | Coord: 3] 2025-11-24T05:03:30.700Z: DEPOSIT 10000 to user123 -> New Balance: 339308
+[Replica 3 | Clock: 10 | Coord: 3] 2025-11-24T05:03:30.757Z: Successfully replicated to peer 1
+[Replica 3 | Clock: 10 | Coord: 3] 2025-11-24T05:03:30.759Z: Successfully replicated to peer 2
+[Replica 3 | Clock: 11 | Coord: 3] 2025-11-24T05:03:31.741Z: WITHDRAW 10000 from user123 -> New Balance: 329308
+[Replica 3 | Clock: 12 | Coord: 3] 2025-11-24T05:03:31.750Z: Successfully replicated to peer 2
+[Replica 3 | Clock: 12 | Coord: 3] 2025-11-24T05:03:31.758Z: Successfully replicated to peer 1
